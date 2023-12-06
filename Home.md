@@ -1,8 +1,9 @@
-# Welcome to the wiki for the Trait-Based Opinion System
+# Welcome to the wiki for Unity-TDRS
 
-This is an experimental social AI tool for Unity game developers. It is inspired by the
-opinion system in _Crusader Kings III_. The goal is to get the most out of a few
-software abstractions.
+## Getting Started
+
+1. [[]]
+
 
 ## Core Abstractions
 
