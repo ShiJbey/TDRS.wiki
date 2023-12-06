@@ -1,1 +1,1 @@
-# Configuring relationships
+# Configuring Relationships
