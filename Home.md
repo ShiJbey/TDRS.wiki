@@ -1,8 +1,6 @@
 # Welcome to the wiki for Unity-TDRS
 
-**Unity-TDRS** is a toolkit for modeling dynamic character relationships for life sims, dating sims, visual novels, and adventure games in Unity. It enables game developers to track relationships between social entities (NPCs, players, factions, etc.). Designers can create and tag relationships and characters with various traits that modify how characters feel about each other. Also, they can dispatch various events that change relationships and build interpersonal histories between characters. Game designers can leverage this package for NPC decision-making, customizing dialogue, and adding a semblance of social intelligence.
-
-This wiki contains documentation and examples of how to use Unity-TDRS.
+**Unity-TDRS** is a Unity package for modeling dynamic character relationships for life sims, dating sims, visual novels, and adventure games. It enables game developers to track relationships between social entities (NPCs, players, factions, etc.). Designers can create and tag relationships and characters with various traits that modify how characters feel about each other. Also, they can dispatch various events that change relationships and build interpersonal histories between characters. Game designers can leverage this package to add a semblance of social intelligence for NPC decision-making and dialogue.
 
 ## System Overview
 
@@ -280,7 +278,7 @@ namespace TDRS.Sample
 }
 ```
 
-To create instances of your custom effect, you will need a factory class. To do this, you will create a new ScriptableObject class that inherits from the `EffectFactorySO` abstract class. This class is responsible for processing YAML information and creating instances of the custom effect. Below is the example from the `StatBuff` effect. Remember to add the `CreateAssetMenu` attribute above the class to facilitate making an instance of this scriptable object in the editor.
+To create instances of your custom effect, you will need to create a factory class that implements the `IEffectFactory` interface. This class will be responsible for processing YAML data and creating instances of the custom effect. Below is the example from the `StatBuff` effect.
 
 ```csharp
 using UnityEngine;
@@ -289,10 +287,9 @@ using TDRS.Helpers;
 
 namespace TDRS.Sample
 {
-  [CreateAssetMenu(menuName = "TDRS/Effects/StatBuff")]
-  public class StatBuffEffectFactory : EffectFactorySO
+  public class StatBuffEffectFactory : IEffectFactory
   {
-    public override IEffect Instantiate(TDRSManager manager, YamlNode preconditionNode)
+    public IEffect Instantiate(TDRSManager manager, YamlNode preconditionNode)
     {
       string statName = mapping.GetChild("stat").GetValue();
 
@@ -307,13 +304,37 @@ namespace TDRS.Sample
 }
 ```
 
-Finally, you can create an instance of the Factory Scriptable Object. Make sure to set the effect name in the inspector to the name you want to use when specifying the effect `type` in your trait definitions. Drag and drop your new instance into a new slot in the `Effect Factories` section of the `TDRSManager`.
+Lastly, you will need to create a MonoBehavior that will register all your custom factories with the `TDRSManager`. While setting up the TDRS Manager, you added a component called, `DefaultTDRSFactories` and had it register a function to the `TDRSManager.OnLoadFactories` event. You need to create a similar MonoBehavior Script and register it to the same event within the inspector. The code for `DefaultTDRSFactories` is provided below for reference. Feel free to use it as a template.
+
+```csharp
+using UnityEngine;
+
+namespace TDRS
+{
+  /// <summary>
+  /// This MonoBehaviour is meant to be attached to the same GameObject
+  /// containing the TDRSManager. It subscribes to the manager's OnLoadFactories
+  /// event and adds new precondition and effect factory instances to the
+  /// manager's libraries
+  /// </summary>
+  public class DefaultTDRSFactories : MonoBehaviour
+  {
+    public void LoadFactories(TDRSManager manager)
+    {
+      manager.EffectLibrary.AddFactory("StatBuff", new StatBuffEffectFactory());
+      manager.EffectLibrary.AddFactory("AddSocialRule", new AddSocialRuleFactory());
+      manager.PreconditionLibrary.AddFactory("TargetHasTrait", new TargetHasTraitFactory());
+      manager.PreconditionLibrary.AddFactory("OwnerHasTrait", new OwnerHasTraitFactory());
+    }
+  }
+}
+```
 
 Now, your custom effect should be available for you to use within your trait definitions.
 
 ### (Advanced) Creating new preconditions
 
-In addition to creating new effect types, users can also create custom precondition types for making more expressive social rules. This process is almost identical to the process for creating new effects, except that we are working with preconditions.
+In addition to creating new effect types, users can also create custom precondition types for making more expressive social rules. This process is almost identical to the process for creating new effects, except that preconditions implement `IPrecondition` and their factories implement `IPreconditionFactory`.
 
 All preconditions implement the `IPrecondition` interface. This interface has one method for checking if a `SocialEntity` meets some requirements. `SocialEntity` is the base class for all nodes and relationships within the social graph. As an example, below is the code for the TargetHasTrait precondition.
 
@@ -349,7 +370,7 @@ namespace TDRS.Sample
 }
 ```
 
-Next, like with effects, we need to create a new factory class that will handle converting YAMlL data into instances of the precondition. TDRS also supplies an abstract base class to help with this, too. Create a class that inherits from `PreconditionFactorySO`. See the example below. Remember to add the `CreateAssetMenu` attribute when implementing your class and change the menu name to match the name of the precondition.
+Next, like with effects, we need to create a new factory class that will handle converting YAML data into instances of the precondition.
 
 ```csharp
 using UnityEngine;
@@ -358,10 +379,9 @@ using TDRS.Helpers;
 
 namespace TDRS.Sample
 {
-  [CreateAssetMenu(menuName = "TDRS/Preconditions/TargetHasTrait")]
-  public class TargetHasTraitFactory : PreconditionFactorySO
+  public class TargetHasTraitFactory : IPreconditionFactory
   {
-    public override IPrecondition Instantiate(
+    public IPrecondition Instantiate(
       TDRSManager manager, YamlNode preconditionNode
       )
     {
@@ -373,6 +393,4 @@ namespace TDRS.Sample
 }
 ```
 
-Finally, create a new instance of your factory scriptable object inside your Assets folder by right-clicking in the project explorer, clicking "create new" and following the sequence of submenus until you reach your custom factory. Once the instance is created, set the `precondition_type` in the inspector to the name you want to use within the trait definitions. Finally, drag and drop the precondition definition to a new slot in the `Precondition Factories` field on the `TDRSManager` script.
-
-Now, the precondition should be available for you to use within your trait definitions.
+Finally, add an instance of your precondition to the `TDRSManager` using the MonoBehaviour script specified at the end of the section on creating custom effects. Your precondition should now be available to use when loading data from YAML.
