@@ -15,13 +15,13 @@ TDRS uses YAML files to specify trait definitions. YAML is a superset of JSON an
     - IncreaseAgentStat ?owner Confidence 5
   socialRules:
     - precondition: |
-        not ?other.trait.jerk
+        not ?other.traits.jerk
       effects:
         - DecreaseRelationshipStat ?other ?owner Friendship 10
       description: "[owner] is a jerk"
 
     - precondition: |
-        ?other.trait.jerk
+        ?other.traits.jerk
       effects:
         - IncreaseRelationshipStat ?owner ?other Friendship 10
       description: "Jerks like other jerks"
@@ -34,6 +34,7 @@ Above, is an example trait definition. It defines a new `jerk` trait that increa
 - **`displayName`:** The display name is the regular text version of the trait's name. The display name is allowed to have capitalization, spaces, and punctuation.
 - **`description`:** A single sentence summarizing what the trait means. Descriptions can use special text templates where "[variable_name]" will be replaced with the UID of the agent bound to the variables. In this case, we have one variable, `owner`, which will be bound to the agent that owns the trait.
 - **`effects`:** (optional) Traits can list effects that are applied to the owner when the trait is added. These effects are also undone when the trait is removed. A full list of supported effects can be found on the Effects page.
+  - `?owner` is a variable. Trait effect and social rules use a query language called [RePraxis](https://github.com/ShiJbey/RePraxis). This variable syntax allows us to reuse effect types across trait effects, social rules, and social events.
   - `?owner` is the only variable available for use in agent trait definitions
   - `?owner` and `?other` are available for use in relationship trait definitions
 - **`socialRules`:** (optional) Some traits can specify rules that modify a character's relationships with others based on some preconditions.
