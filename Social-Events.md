@@ -1,4 +1,4 @@
-# Working with Social Events]]# Unity-TDRS Sample Social Events
+# Working with Social Events
 
 This file contains sample definitions of various social events that could be triggered by some in-game logic. TDRS uses YAML instead of scriptable objects because it is easier to build expressive constructs without complicated editor scripting or recompilation. The main trade-off is that documentation needs to be clear about what options are available to users, how to use them, how to expand upon them. Documentation for the event specifications is provided below and on the GitHub wiki: https://github.com/ShiJbey/Unity-TDRS/wiki. If you want to better familiarize yourself with YAML, the following page has been helpful: https://quickref.me/yaml.
 
