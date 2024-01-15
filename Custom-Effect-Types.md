@@ -1,6 +1,8 @@
 # Custom Effect Types
 
-Users can define custom effect types for use in social events and traits. This process requires creating a new effect class that implements the `IEffect` interface and a new EffectFactory MonoBehaviour that makes instances of the custom effect. The code below is for one of the effect types that come built-in with TDRS. Please remember to use the `System.ArgumentException` class when something goes wrong in the factory. This exception is caught by the system's code and re-raised with additional information to help with debugging. Also, make sure you separate your class and factory into separate files. Unity sometimes has issues with multiple classes in a single file, especially when one class derives from `MonoBehaviour`. When your classes are defined, add the factory script as a component to the class. 
+Users can define custom effect types for use in social events and traits. This process requires creating a new effect class that implements the `IEffect` interface and a new EffectFactory MonoBehaviour that makes instances of the custom effect. This page takes you though a brief tutorial of creating effect types using the `AddAgentTrait` effect that comes built into TDRS
+
+The code below is for one of the effect types that come built-in with TDRS. Please remember to use the `System.ArgumentException` class when something goes wrong in the factory. This exception is caught by the system's code and re-raised with additional information to help with debugging. Also, make sure you separate your class and factory into separate files. Unity sometimes has issues with multiple classes in a single file, especially when one class derives from `MonoBehaviour`. 
 
 ```csharp
 // AddAgentTrait.cs
