@@ -124,28 +124,22 @@ Below are sample trait definitions for two traits. Each trait definition starts 
 You can read more about traits on the [Traits Page](./Traits.md).
 
 ```yaml
-awkward:
-  display_name: Awkward
+- traitID: awkward
+  displayName: Awkward
   description: This character struggles with social interactions and comes across as clumsy.
   effects:
-    - type: StatBuff
-      stat: Sociability
-      amount: -3
-    - type: AddSocialRule
-      effects:
-        - type: StatBuff
-          stat: Friendship
-          amount: -2
-  conflicts_with:
+    - DecreaseAgentStat ?owner Sociability 3
+  socialRules:
+    - effects:
+        - DecreaseRelationshipTrait ?owner ?other Friendship 2
+  conflictsWith:
     - charismatic
 
-ambitious:
-  display_name: Ambitious
+- traitID: ambitious
+  displayName: Ambitious
   description: This character is driven by ambition and seeks to achieve great success.
   effects:
-    - type: StatBuff
-      stat: Sociability
-      amount: 2
-  conflicts_with:
+    - IncreaseAgentStat ?owner Sociability 2
+  conflictsWith:
     - lazy
 ```
