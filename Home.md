@@ -20,7 +20,7 @@ To add TDRS to your Unity project, you must download the latest version of the p
 4. Navigate to `Window > Package Manager` in the top menu.
 5. Click the `+` icon in the top left and select `Add package from tarball...`.
 6. Find and select the downloaded tarball
-7. You should now see Unity-TDRS appear in the Unity Package Manager window with a version number matching your downloaded version.
+7. You should now see "TDRS" appear in the Unity Package Manager window with a version number matching your downloaded version.
 8. Close the Package Manager window
 
 ## Getting Started
