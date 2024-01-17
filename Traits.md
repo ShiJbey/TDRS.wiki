@@ -4,7 +4,7 @@ Ttraits are tags of information that we attach to agents and relationships. They
 
 ## Trait Definitions
 
-TDRS uses YAML files to specify trait definitions. YAML is a superset of JSON and is a popular language for data serialization and software configuration. Unity actually uses YAML files to serialize scene data. It is an easy language to learn, and you can familiarize yourself with its syntax using this cheatsheet: <https://quickref.me/yaml>. 
+TDRS uses YAML files to specify trait definitions. YAML is a superset of JSON and is a popular language for data serialization and software configuration. Unity actually uses YAML files to serialize scene data. It is an easy language to learn, and you can familiarize yourself with its syntax using this cheatsheet: <https://quickref.me/yaml>.
 
 ```yaml
 - traitID: jerk
@@ -46,6 +46,39 @@ When users want to add social rules to a trait, they must add the following info
 - **`precondition`:** (optional) Specifies a RePraxis query on the social engine's database looking for conditions that match the owner and other person involved in the relationship.
 - **`effects`:** A sequence of effects to apply using the results of the where query if applicable.
 - **`description`:** A description of the rule. This defaults to the trait's description if none is provided.
+
+## Working with social rules
+
+In the previous example, we saw how the `awkward` trait uses an `AddSocialRule` effect to apply buffs to Ameera's relationship stats. Social rules are one of the most important effects that traits can have. They are what allow characters to be more attracted to "attractive", characters to dislike other factions, and have general feelings about other people based on other people's traits.
+
+The strength of social rules comes from the preconditions that check to make sure requirements are met before applying effects. Take the following example that creates two traits to represent the rival families in Romeo and Juliet.
+
+```yaml
+- traitID: capulet
+  displayName: Capulet
+  description: This character is a member of the Capulet family
+  socialRules:
+    - precondition: |
+        ?other.traits.montague
+        neq ?owner ?other
+      effects:
+        - DecreaseRelationshipStat ?owner ?other Friendship 25
+
+- traitID: montague
+  displayName: Montague
+  description: This character is a member of the Montague family
+  socialRules:
+    - precondition: |
+        ?other.traits.capulet
+        neq ?owner ?other
+      effects:
+        - DecreaseRelationshipStat ?owner ?other Friendship 25
+```
+
+While these traits are assigned to characters, all their existing and future relationships are subject to social rules. In this case, the Capulets dislike the Montagues, and the Montagues dislike the Capulets.
+
+Something new here is the use of preconditions. Social rules are free to have zero or more preconditions. All preconditions must evaluate to True for the effects to be applied. We use `TargetHasTrait` to check if the target of the relationship has a trait. Each relationship has an owner and a target, and the relationship describes the feelings of the owner toward the target. So, in this case, for characters with the `capulet` trait, we check if the target of their relationships has the `montague` trait and adjust the stats of the relationship accordingly.
+
 
 ## Loading traits from YAML into TDRS
 

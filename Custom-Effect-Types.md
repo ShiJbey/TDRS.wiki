@@ -1,10 +1,16 @@
 # Custom Effect Types
 
-Users can define custom effect types for use in social events and traits. This process requires creating a new effect class that implements the `IEffect` interface and a new EffectFactory MonoBehaviour that makes instances of the custom effect. This page takes you though a brief tutorial of creating effect types using the `AddAgentTrait` effect that comes built into TDRS
+Users can define custom effect types that are applied by social events and traits. This process requires creating new effect and factory classes. This page takes users though a tutorial of this process. The tutorial uses the built-in `AddAgentTrait` as an example.
+
+## Step 0: Understanding the structure of an effect
+
+Before we get started, let's review how effects are specified by a game designer and subsequently instantiated at runtime by the game engine. Effects are specified as a single string (text) value containing the name of the effect followed by some number of parameter values, all separated by spaces. When we need to instantiate and effect, we take this string, divide it into its parts and pass these parts to the effect factory responsible for constructing effects of the given type.
+
+![Structure of an effect](./images/EffectConstruction.jpg)
 
 ## Step 1: Create a new effect class
 
-Each effect is a class that implements the `IEffect` interface. This means that the effect has to define `Apply()` and `Remove()` methods that handle applying and undoing the effects of the effect. You're free to define whatever parameters are needed by the effect constructor. The factory implemented in the next step will handle all that.
+Effects are classes that implement the `IEffect` interface which requires a class to define `Apply()` and `Remove()` methods. These methods handle applying and undoing the effects of the effect. TDRS does not enforce a specific constructor format or set of class fields. Those are left to the discretion of the end-user.
 
 ```csharp
 // AddAgentTrait.cs
@@ -46,15 +52,15 @@ public class AddAgentTrait : IEffect
 
 ## Step 2: Create a custom factory class
 
-TDRS Uses a Unity-style variant of the factory software design pattern to make effects work. Each factory is implemented as a separate MonoBehaviour, and we add them as components to the same GameObject that has the `EffectFactories` component. Each factory must inherit from the `EffectFactory` class, which is an abstract MonoBehavior class that requires we provide implementations for the `EventName` property and the `CreateInstance()` method.
+The factory is responsible for translating the effect call in the trait/event definition to a runtime instance of the effect. Each factory must inherit from the `EffectFactory` class, which is an abstract MonoBehavior class that requires we provide implementations for the `EventName` property and the `CreateInstance()` method. The code below is defines the factory for the `AddAgentTrait` effect. When defining your own factories, please remember:
 
-`EffectName` should return the name of the effect that we want this factory to correspond to. For example, if someone uses the effect `AddAgentTrait ?owner dubious 5`, then the factory with an `EventName` of "AddAgentTrait" will be selected to instantiate the effect.
+1. The `EffectName` property should return the name of the effect that we want this factory to correspond to. For example, if someone uses the effect `AddAgentTrait ?owner dubious 5`, then the factory with an `EventName` of "AddAgentTrait" will be selected to instantiate the effect.
 
-`CreateInstance` is responsible for creating a specific effect instance. It accepts two parameters: a binding context and the arguments to the effect call as an array of strings. The context contains binding information to help convert variables in the effect call, in this case `?owner`, to instances of social agents within the game.
+2. The `CreateInstance()` method is responsible for creating a specific effect instance. It accepts two parameters: a binding context and the arguments to the effect call as an array of strings. The context contains binding information to help convert variables in the effect call, in this case `?owner`, to instances of social agents within the game.
 
-The code below is for one of the effect types that come built-in with TDRS. Please remember to use the `System.ArgumentException` class when something goes wrong in the factory. This exception is caught by the system's code and re-raised with additional information to help with debugging. Also, make sure you separate your class and factory into separate files. Unity sometimes has issues with multiple classes in a single file, especially when one class derives from `MonoBehaviour`. 
+3. Use the `System.ArgumentException` class when something goes wrong in the factory. All the parameters are passed as strings. So the factory must parse any numerical or boolean values. So, when things go wrong, you need to provide adequate error messaging to help track down the issue. `ArgumentException` is caught by the TDRS' internal code and re-raised with additional information to help with debugging.
 
-
+4. Separate your effect class and factory class into separate files. Unity sometimes has issues with multiple classes in a single file, especially when one class derives from `MonoBehaviour`.
 
 ```csharp
 // AddAgentTraitFactory.cs
@@ -109,3 +115,15 @@ public class AddAgentTraitFactory : EffectFactory
     }
 }
 ```
+
+## Step 3: Create an instance of the factory in the Unity Editor
+
+TDRS Uses a Unity-style variant of the factory software design pattern to make effects work. Each factory is implemented as a separate MonoBehaviour, and we add them as components to the same GameObject that has the `EffectFactories` component.
+
+The `EffectFactories` class looks for all factories when it is initialized and these factories are leveraged by the social engine at runtime.
+
+![unity editor screenshot](./images/effect_factory_inspector.png)
+
+## Step 4: Use the effect
+
+Add your new effect to a new or existing trait/social event!
