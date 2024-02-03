@@ -2,5 +2,7 @@
 - [[Installation Instructions]]
 - [[Getting Started Tutorial]]
 - [[How to Guides]]
+- [[Agents]]
+- [[Relationships]]
 - [[Traits]]
 - [[Social Events]]
