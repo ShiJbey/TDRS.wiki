@@ -8,5 +8,5 @@
 - [[Create New Relationship GameObjects]]
 - [[Create New Agent Types]]
 - [[Create New Relationship Types]]
-- [[Create Custom Effects]]
+- [[Create Custom Effects | Custom Effect Types]]
 - [[Save and Load SocialEngine State]]
