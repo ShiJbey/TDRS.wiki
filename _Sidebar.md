@@ -2,3 +2,5 @@
 - [[Installation Instructions]]
 - [[Getting Started Tutorial]]
 - [[How to Guides]]
+- [[Traits]]
+- [[Social Events]]
