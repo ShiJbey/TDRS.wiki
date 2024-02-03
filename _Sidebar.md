@@ -1,3 +1,3 @@
-[[Home]]
-[[Installation Instructions]]
-[[How to Guides]]
+- [[Home]]
+- [[Installation Instructions]]
+- [[How to Guides]]
