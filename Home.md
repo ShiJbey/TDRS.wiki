@@ -1,6 +1,9 @@
 # Welcome to the wiki for TDRS
 
-![system overview diagram](./images/TDRS_Overview.jpg)
+![system overview diagram](./images/TDRS_Banner.jpg)
+
+> [!NOTE]
+> The content in this wiki applies to TDRS versions 2.0.0 or later.
 
 ## Table of Contents
 
@@ -11,17 +14,20 @@
 - [[Agents]]
 - [[Relationships]]
 - [[Traits]]
+- [[Social Rules]]
 - [[Social Events]]
 
 ## Overview
 
-**TDRS** (Trait-Driven Relationship System) is a Unity package for modeling dynamic character relationships in life sims, dating sims, visual novels, and adventure games. It aims to provide game designers with a system to improve non-player character (NPC) social intelligence, NPC decision-making, and dialogue. TDRS's social engine stores information in a social graph containing **_agents_** (nodes) and **_relationships_** (edges) describing how one agent feels about another. 
+**TDRS** (Trait-Driven Relationship System) helps users model dynamic social relationships between characters in Unity projects, using various traits to represent personality traits, emotional states, relationship statuses, and faction affiliations. TDRS is ideal for RPGs, dating sims, adventure games, and life simulation games. Users can leverage TDRS as an additional layer for content gating, NPC decision-making AI, and reactive dialogue presentation.
 
-Agents can represent single characters, collecting groups of people, items, religions, concepts, or anything that might form social or conceptual relationships with something else. Their personalities/emotions and relationship statuses/affinities are represented using a combination of numerical stats and **_traits_** -- tags of information that can be attached to agents and relationships within the social graph. Traits provide additional semantic information about the agent/relationship and apply various effects that change its state, such as stat buffs. They can be used to represent relationship statuses (dating, rivals, estranged, siblings, soulmates), faction affiliations (Jedi, Sith, Separatists), and emotional states (angry-at, sad, excited, content).
+TDRS provides the following abstractions to help developers quickly get started with modeling relationships and social networks in their projects.
 
-Finally, TDRS enables agents to respond to events that happen to other agents within the social engine. This allows for interesting relationship-driven gameplay scenarios where players must be mindful of the second-order effects of their interactions on their relationships with various NPCs in the game.
+- 🤖 **[[Agents]]**: Can represent single characters, collecting groups of people, items, religions, concepts, or anything that might form social or conceptual relationships with something else.
+- ❤️ **[[Relationships]]**: Social connections between agents. They represent one agent's feelings toward another.
+- 📊 **[[Stats]]**: Numerical values associated with agents and relationships to track personality stats, traditional RPG stats, or relationship affinities (friendship, romance, trust, ...).
+- 🏷️ **[[Traits]]**: Tags of information attached to agents and relationships representing personality traits, statuses, faction affiliations, and emotional states and can apply fitting stat modifiers.
+- 👈🏾 **[[Social Rules]]**: Designer-defined rules that apply additional modifiers to relationships given that provided preconditions are met.
+- 🎊 **[[Social Events]]**: Enables agents to respond to events that happen to other agents, allowing for engaging relationship-driven gameplay scenarios where players must be mindful of the second-order social effects of their interactions with various NPCs.
 
-> [!NOTE]
-> The content in this wiki applies to TDRS versions 2.0.0 or later.
-
-
+If TDRS sounds perfect for your project, take a look at the [[Getting Started Tutorial]] or the various [[How to Guides]]. If you don't find what you're looking for, feel free to create a new GitHub Issue with your question.
