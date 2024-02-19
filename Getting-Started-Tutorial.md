@@ -145,3 +145,7 @@ Last, we will create a new social rule that make characters more romantically at
    3. Set the `Modifier Type` to `FLAT`
 5. Add the social rule to the `Social Rules` list on the `SocialEngineController` component.
 6. Click the `Play` button to see how this social rule has been applied to everyone who has a relationship toward Lily.
+
+## Wrap-Up
+
+At this point you have a small social network built. Feel free to create new trait types experiment with how they affect the various agent/relationship stats.
