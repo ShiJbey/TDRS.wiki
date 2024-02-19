@@ -1,122 +1,147 @@
 # Getting Started With TDRS
 
-## Getting Started
+This page provides a follow-along tutorial to help you get started with using TDRS in your Unity Projects. For this tutorial, we will create a simulation comprised of three NPC agents and a player. We will cover adding TDRS to your project, defining agents, defining relationships, creating traits, and defining social rules. By the end of this tutorial will have an understanding of how to layout a relationship system in your game.
 
-### Step 1: Add the social engine prefab to your scene
+## Step 0: Install TDRS
 
-All relationships, traits, and stats are managed by a single `SocialEngine` script instance. This script must be present within the scene for everything to work correctly. TDRS has a `SocialEngine` prefab available to make things easy. You can find it in the project explorer under `Packages > TDRS > Assets`. This prefab comes preconfigured with the built-in effect factories and instances of the `TraitLibrary` and `SocialEventLibrary` scripts.
+Please install TDRS using the instructions provided on [[this page|Installation Instructions]].
 
-### Step 2: Specify agent and relationship stats
+## Step 1: Create an empty scene
 
-You can start adding characters at this point, but things will be pretty bland. Let's add some default character and relationship stats. TDRS has an internal stat system to track various facets of characters and relationships that might affect social dynamics. For this tutorial, let's give characters a single `Sociability` stat and give relationships stats to track `Friendship` and `Romance`.
+1. In the Project window, right-click and select `Create > Scene`
+2. Name the scene "TDRS Tutorial"
+3. Double-click the scene to open it in the editor.
 
-**Steps TBD**
+## Step 2: Add a social engine to your scene
 
-<!-- 1. Under the `TDRS Manager` script, click the dropdown for `Entity Stats`. This is where we enter information about the stats tracked for characters. The following image shows our new sociability stat. Each stat has a name, a base value, a maximum value, a minimum value, and a flag indicating if the stat value should be rounded to an integer after calculation.
-![Screenshot of Sociability stat in the Unity Inspector](./images/sociability_screenshot.png)
-All characters will automatically have this stat tracked when added to the system.
-2. Now, we can add two stat definitions under the `Relationship Stats` dropdown. They should look like the image below. Please note that the choice of `-50` to `50` as the stat interval is entirely arbitrary. Feel free to make the interval fit your specific game.
-![Screenshot of relationship stats in the Unity Inspector](./images/relationship_stats_screenshot.png) -->
+1. Add a new empty GameObject to the scene by right-clicking the scene hierarchy and selecting `Create Empty`.
+2. Rename the GameObject to "SocialEngine" to keep us organized.
+3. First click the "SocialEngine" GameObject. Then, click the `Add Component` button in the Inspector.
+4. Add a new `SocialEngineController` component to the GameObject.
 
-### Step 3: Add character agents
+## Step 3: Create an Agent Schema
 
-Next, let's add some character agents to the scene to see their stats and relationships. Internally, TDRS stores agents and their relationships as nodes and edges in a directed graph. In this step we create a new character. However, you could modify an existing character, assuming they are represented as an independent GameObject.
+For this step, we will define a schema that says what stats and traits an agent has when it is created. It also says what kind of agent it is since agents can represent characters, factions, etc.
 
-1. Start by creating an empty GameObject in the scene hierarchy. Let's name this character "Ameera".
-2. Add a new `SocialAgent` component to the GameObject. This class serves as the connector between your character and the TDRS.
-3. Again, there are a bunch of fields associated with this component.
-   - `UID` is the unique ID that we will assign this character in the TDRS
-   - `Traits` displays runtime trait information
-   - `Stats` displays runtime character stat information
-   - `Relationships` displays runtime information about this character's outgoing relationships (how they feel about others).
-   - `Event Listeners` are an experimental feature that allows users to call methods when traits are added or removed from a character.
-   - **Note:** Only the  UID and event listeners are editable. All other fields are populated at runtime and are not editable in the Inspector. We will discuss how to initialize these values
-4. Set the `UID` field to be `ameera`.
-5. Click the Play button at the top of the editor window.
+1. In the project explorer window, right click and select `Create > TDRS > Agent Schema`.
+2. Name it "CharacterSchema"
+3. Set the `Agent Type` field to "character"
+4. Add a new entry to the `Stats` list.
+   1. Set the stat name to `Confidence`
+   2. Set the base value to `0`
+   3. Set the min value to `0`
+   4. Set the max value to `100`
+   5. Set "Is Discrete" to `true`
+5. Add your agent schema to the `Agent Schemas` list on the `SocialEngineController`
 
-### Step 3: Configuring initial traits, stats, and relationships
+## Step 4: Create a Relationship Schema
 
-**TBD**
+Next, we are going to create a schema for the relationships between our agents. This process is very similar to that for agents.
 
-<!-- TRDS allows users to provide an initialization file to the `TDRSManager` with information about what entities (characters) exist in the world and information about the relationships between them. The initialization file is how you will be able to say what traits a character has at the start of the game, how they feel about other characters, and what traits their relationships have. Initialization files are written in YAML, a JSON superset that is a little easier to visually parse as a designer.
+1. In the project explorer window, right click and select `Create > TDRS > Relationship Schema`.
+2. Name it "CharacterToCharacterSchema"
+3. Set the `Owner Type` and `Target Type` fields to the "CharacterSchema" we created previously.
+4. Add a new entry to the `Stats` list.
+   1. Set the stat name to `Friendship`
+   2. Set the base value to `0`
+   3. Set the min value to `50`
+   4. Set the max value to `-50`
+   5. Set "Is Discrete" to `true`
+5. Repeat the previous step, adding a new `Romance` stat.
+6. Add your relationship schema to the `Relationship Schemas` list on the `SocialEngineController`
 
-1. Create a new `tdrs_init.yaml` file (the name is arbitrary) and put it in your `Assets` folder. This is easiest to do if you use VSCode.
-2. Open the file in your text editor of choice.
-3. Below is YAML a configuration for Ameera. It gives them a base sociability stat of `28`.
+## Step 5: Add agents
 
-```yaml
-ameera:
-  base_stats:
-    Sociability: 28
-```
+1. Create an empty GameObject and name it "Ameera".
+2. Add an `AgentController` component
+3. Set the UID field to `ameera`. This is a unique ID used to identify Ameera within the relationship system.
+4. Set the `Agent Schema` field to the "Character schema we created previously.
+5. Repeat the steps above and create three other characters (`jamal`, `lily`, and the `player`).
 
-4. Now, let's give Ameera some relationships. We don't have to create new GameObjects for these characters. Specifying them in the file is enough. However, if we ever want to associate GameObjects with these other characters, we could follow the same steps we took with Ameera. Let's give Ameera two friends, Lily and Jamal. Their friendship scores are going to be 25, with a little romance between Ameera and Jamal.
+## Step 6: Add Relationships
 
-```yaml
-ameera:
-  base_stats:
-    Sociability: 28
-  relationships:
-    lily:
-      base_stats:
-        Friendship: 25
-    jamal:
-      base_stats:
-        Friendship: 25
-        Romance: 35
+The placement of relationship GameObjects in the scene hierarchy is up to you. In this tutorial, we place them as child objects of the characters that own the relationship.
 
-lily:
-  relationships:
-    ameera:
-      base_stats:
-        Friendship: 25
-    jamal:
-      base_stats:
-        Friendship: 35
+1. Right-click on "Ameera" and select `Create Empty` to create an empty child object.
+2. Rename the object "Ameera to Jamal". This name helps us remember who owns the relationship and who the feelings are directed toward.
+3. Add a `RelationshipController` component to the new GameObject.
+4. Set the `Owner` to "Ameera" and the `Target` to "Jamal"
+5. Repeat this process for "Ameera" to all the other agents
+6. Repeat this process for all other "agents" so that each agent has relationships from themselves toward the others. You do not need to add relationships from the player to the other agents because, in most cases, we dont want to assume the player's feelings about NPCs.
+   1. Overall you should have: Ameera to Jamal, Ameera to Lily, Ameera to Player, Jamal to Ameera, Jamal to Lily, Jamal to Player, Lily to Ameera, Lily to Jamal, and Lily to Player.
 
-jamal:
-  relationships:
-    ameera:
-      base_stats:
-        Friendship: 30
-        Romance: 10
-    lily:
-      base_stats:
-        Friendship: 30
-```
+## Step 7: Create a new agent traits
 
-5. Save your changes to the file and drag and drop the file from Unity's Project explorer window to the `Initialization File` field on the `TDRSManager`.
-6. Now click play to see the relationships appear in Ameera's inspector
-7. Notice that we defined relationships twice. In TDRS, relationships are directed. Which means they have an owner and a target. So, in this example, we have to define the relationship from Ameera to Lily and Lily back to Ameera.
-8. You can create GameObjects for Lily and Jamal to see their data. -->
+During this step, we will make a few traits to attach to our characters. For the tutorial we will use ScriptableObjects. However, you could also define traits using YAML files.
 
-### Step 4: Create new traits
+1. Right-click in the Project window and select `Create > TDRS > Trait`.
+2. Name the trait "Friendly"
+3. Set the following fields in the ScriptableObject:
+   1. Set Trait ID to `friendly`
+   2. Set Trait Type to `agent`
+   3. Set Display Name to `Friendly`
+   4. Set description to `[owner] is friendly`. TDRS will internally replace "[owner]" with the UID of the agent.
+4. Repeat the above and create another trait with the ID `attractive` and the display name `Attractive`.
+5. Under the stat modifiers for attractive add an entry that boosts the agent's confidence:
+   1. Set Stat Name to `Confidence`
+   2. Set the Value to `5`
+   3. Set the Modifier Type to: `FLAT`
+6. Add both traits to the `Traits` list on the `SocialEngineController`
+7. Click on Jamal in the scene Hierarchy
+8. Under "Base Configuration" add `friendly` to Jamal's base traits
+9. Click on Ameera in the scene Hierarchy
+10. Under "Base Configuration" add `attractive` to Ameera's base traits
 
-Traits are the bread and butter of TDRS (hence the name Trait-Driven Relationship System). As a game designer, you will use traits to mark characters/relationships and apply stat buffs.
+## Step 8: Create new relationship traits
 
-Traits are defined using YAML files. Each file can contain one or more trait definitions. All definitions are loaded into the `TraitLibrary` by dragging their text asset in the Unity Project explorer to an empty list slot in the `Trait Definitions` field on a `TraitLibrary` component.
+The process for creating relationship traits is identical to creating agent traits. Relationship traits have their `Trait Type` field set to `Relationship`. So, their modifier can only be applied to relationship instances.
 
-Below are sample trait definitions for two traits. Each trait definition starts with the trait ID followed by a colon. Then, all information pertaining to that trait is indented and provided as key-value pairs. Please refer to this [YAML Cheatsheet](https://quickref.me/yaml) if you need help understanding something.
+1. Create traits with the following traitID/Display Names and modifiers
+   1. **friend/Friend**
+      1. Modifiers: (Friendship, 7, FLAT)
+   2. **spouse/Spouse**
+      1. Modifiers: (Romance, 4, FLAT)
+   3. **lover/Lover**
+      1. Modifiers: (Romance, 8, FLAT)
+   4. **angry-at/Angry-At**
+      1. Modifiers: (Friendship, -5, FLAT)
+2. Add the traits to the `SocialEngineController`
+3. Add an entry for `friend` under the base configurations the following relationships:
+   1. Ameera to Player
+   2. Jamal to Player
+   3. Jamal to Lily
+4. Add an entry for `spouse` under the base configurations the following relationships:
+   1. Ameera to Jamal
+   2. Jamal to Ameera
+5. Add an entry for `lover` on the following relationships:
+   1. Ameera to Lily
+   2. Lily to Ameera
+6. Add an entry for `angry-at` on the relationship from jamal to the player.
 
-You can read more about traits on the [Traits Page](./Traits.md).
+## Step 9: Create a new social rule for friendly characters
 
-```yaml
-- traitID: awkward
-  displayName: Awkward
-  description: This character struggles with social interactions and comes across as clumsy.
-  effects:
-    - DecreaseAgentStat ?owner Sociability 3
-  socialRules:
-    - effects:
-        - DecreaseRelationshipTrait ?owner ?other Friendship 2
-  conflictsWith:
-    - charismatic
+Next, we will create a new social rule that adds a friendship buff to all characters with the `friendly` trait.
 
-- traitID: ambitious
-  displayName: Ambitious
-  description: This character is driven by ambition and seeks to achieve great success.
-  effects:
-    - IncreaseAgentStat ?owner Sociability 2
-  conflictsWith:
-    - lazy
-```
+1. Right-click inside the Project window  and select `Create > TDRS > Social Rule`.
+2. Name it "FriendlyFriendshipBoost".
+3. Add the following text to the preconditions list: `?owner.traits.friendly`. This is a query statement that checks that the owner of a relationship has the `friendly` trait before applying its modifiers.
+4. Add a new modifier entry
+   1. Set the `Stat Name` to `Friendship`
+   2. Set the value to 8
+   3. Set the `Modifier Type` to `FLAT`
+5. Add the social rule to the `Social Rules` list on the `SocialEngineController` component.
+6. Click the `Play` button to see how this social rule has been applied all of Lily's outgoing relationships since they have the `friendly` trait.
+
+## Step 10: Create a new social rule for attractive characters
+
+Last, we will create a new social rule that make characters more romantically attracted to `attractive` characters.
+
+1. Right-click inside the Project window  and select `Create > TDRS > Social Rule`.
+2. Name it "AttractiveRomanceBoost".
+3. Add the following text to the preconditions list: `?target.traits.attractive`. This is a query statement that checks that the target of a relationship has the `attractive` trait before applying its modifiers.
+4. Add a new modifier entry
+   1. Set the `Stat Name` to `Romance`
+   2. Set the value to 8
+   3. Set the `Modifier Type` to `FLAT`
+5. Add the social rule to the `Social Rules` list on the `SocialEngineController` component.
+6. Click the `Play` button to see how this social rule has been applied to everyone who has a relationship toward Lily.
