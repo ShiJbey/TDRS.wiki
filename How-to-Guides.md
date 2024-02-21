@@ -10,6 +10,5 @@ The following are a collection of guides that should help you along while workin
 - [[Create New Relationship GameObjects]]
 - [[Create New Agent Types]]
 - [[Create New Relationship Types]]
-- [[Preconfigure Agents and Relationships Using YAML]]
 - [[Create Custom Effects | Custom Effect Types]]
 - [[Save and Load SocialEngine State]]
