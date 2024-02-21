@@ -27,9 +27,11 @@ public class SaveManager : MonoBehaviour
 
         var jsonImporter = new TdrsJsonImporter();
 
-        string jsonString = // Load json data from somewhere
+        string jsonString = "Load json data from somewhere";
 
-        socialEngineController.State = jsonImporter.Import(jsonString);
+        SocialEngine socialEngine = jsonImporter.Import(jsonString);
+
+        socialEngineController.State = socialEngine;
     }
 }
 ```
