@@ -126,6 +126,7 @@ The steps below create a "plugin" class that you can add all your custom factori
 3. Add a `public void HandleRegisterFactories(SocialEngine engine)` Method to the class (sample code provided below).
 4. Inside the `Start` method add `HandleRegisterFactories` as a subscriber to the `OnRegisterEffectFactories` event (see code below).
 5. Inside the HandleRegisterFactoriesMethod, add your custom effect factory to the EffectLibrary. Here we have added the `AddAgentTraitFactory`.
+6. Add the `CustomEffectFactories` script as a component on the GameObject that has your `SocialEngineController`.
 
 ```csharp
 using UnityEngine;
