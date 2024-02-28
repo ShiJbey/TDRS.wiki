@@ -5,7 +5,7 @@ Specifying social events using YAML files is recommended for folks who might wan
 1. Right-click in the Project window and select `Create > TDRS > Social Events YAML`.
 2. Name the file whatever you wish
 3. This file expects social events to be supplied in a list with data fields similar to scriptable object versions. Each of the fields is described below.
-4. Add your social events to the file
+4. Remove the placeholder content and add your social events to the file
 5. Add a new `SocialEventsYamlFileLoader` component to the same GameObject as the `SocialEngineController`.
 6. Add the YAML file to the `Social Event Yaml Files` list on your `SocialEventsYamlFileLoader` instance.
 7. Try dispatching the event with some characters.

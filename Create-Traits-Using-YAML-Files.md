@@ -7,7 +7,7 @@ For reference, YAML is a data serialization language that is popular for configu
 1. Right-click in the Project window and select `Create > TDRS > Traits YAML`.
 2. Name the file whatever you wish
 3. This file expects traits to be supplied in a list with similar data fields as the scriptable object versions. Each of the fields is provided below
-4. Add your traits to the file
+4. Remove the placeholder data and add your traits to the file
 5. Add a new `TraitsYamlFileLoader` component to the same gameobject os the `SocialEngineController`.
 6. Add the trait file to the `Trait Yaml Files` list on your `TraitsYamlFileLoader` instance.
 7. Now the trait is available to use in base configurations and social events.
