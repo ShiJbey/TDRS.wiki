@@ -7,6 +7,7 @@
 - [[Agents]]
 - [[Relationships]]
 - [[Traits]]
+- [[Stats]]
 - [[Social Rules]]
 - [[Social Events]]
 - [[Database]]

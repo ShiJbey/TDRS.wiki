@@ -1,6 +1,6 @@
 # How to create SocialEvents using YAML files
 
-Specifying social events using YAML files is recommended for folks who might want to open their games for data-file modding. Also, it is an excellent way to specify all your events in one place that's easy to read.
+Specifying social events using YAML files is recommended for folks who might want to open their games for data-file modding. Also, it is an excellent way to specify all your events in one place that's easy to read. If you want to better familiarize yourself with YAML, the following page has been helpful: https://quickref.me/yaml.
 
 1. Right-click in the Project window and select `Create > TDRS > Social Events YAML`.
 2. Name the file whatever you wish

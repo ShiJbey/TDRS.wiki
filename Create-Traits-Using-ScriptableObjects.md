@@ -22,3 +22,7 @@ Below are explanations of each of the fields:
     - `PERCENT_ADD`: Treat the Value as a percentage where (1.0 is 100%) and increase the base stat value by the sum of all calculated modifiers with type `PERCENT_ADD`. See [[Stats]] for an example of how this is calculated.
     - `PERCENT_MULTIPLY`: Treat the Value as a percentage where (1.0 is 100%) and increase the base stat value by the given percentage. See [[Stats]] for an example of how this is calculated.
 - `Conflicting Traits`: A list of Trait IDs of traits this trait cannot coexist with on the same agent/relationship.
+
+## Example Trait Definition
+
+![Screenshot of trait ScriptableObject](./images/trait_so.png)
