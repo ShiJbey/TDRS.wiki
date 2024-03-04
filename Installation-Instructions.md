@@ -4,7 +4,6 @@
 
 Users **do not** need to download the following dependencies. They are listed here for transparency and come pre-packaged with TDRS on installation.
 
-- Unity version 2022.3 or more recent (Development only)
 - [YamlDotNet](https://github.com/aaubry/YamlDotNet) 15.1.1 or higher (Comes with TDRS)
 - [RePraxis](https://github.com/ShiJbey/RePraxis) version 1.1.0 or higher (Comes with TDRS)
 
